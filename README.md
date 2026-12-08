@@ -68,7 +68,7 @@ With `psql`:
 ```bash
 createdb carsales
 psql -d carsales -f sql/01_schema_and_data.sql
-psql -d carsales -f sql/02_analysis_queries.sql
+psql -d carsales -f SQL SCRIPT/carsales_analytics.sql
 ```
 
 With DBeaver: open the file, set the active connection to your database, and run it as a script (Alt+X).
@@ -161,4 +161,4 @@ Proyek ini menganalisis data penjualan mobil dari 12 dealer menggunakan **Postgr
 
 ## Author
 
-**<Your Name>** · [LinkedIn](<https://www.linkedin.com/in/muhammadaxelmulya/>) · [GitHub](<https://github.com/Axel1411>)
+**Muhammad Axel Mulya** · [LinkedIn](<https://www.linkedin.com/in/muhammadaxelmulya/>) · [GitHub](<https://github.com/Axel1411>)
