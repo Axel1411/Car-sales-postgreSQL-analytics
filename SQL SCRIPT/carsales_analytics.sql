@@ -1,45 +1,10 @@
 -- ====================================================================
--- PROJECT : Car Sales Analytics - SQL Portfolio (PostgreSQL)
--- AUTHOR  : <your name>  |  GitHub: <link>  |  LinkedIn: <link>
---
--- BUSINESS CONTEXT
---   A multi-dealership car retailer in Indonesia (12 dealerships, 10 brands,
---   Jan 2023 - Oct 2026). Leadership, sales, marketing, operations, finance
---   and service teams each need answers from the same database. Every
---   section below is one business task, written as the question a manager
---   would ask.
---
--- DATA MODEL (9 tables, synthetic data)
---   dealerships, employees, customers, brands, car_models, vehicles,
---   sales, financing, service_records
---
--- SQL SKILLS DEMONSTRATED
---   Joins (inner, left, self), aggregation, FILTER, CASE, CTEs, window
---   functions (RANK, LAG, NTILE, running totals), views, date logic,
---   percentiles, calendar spines (generate_series), data-quality checks,
---   indexing and EXPLAIN ANALYZE.
---
--- HOW TO RUN
---   1. Create an empty database and run sql/01_schema_and_data.sql
---   2. Run SECTION 0 below once (creates 3 helper views)
---   3. Run any query. Each one starts with the business question.
---
--- DEFINITIONS (say these out loud in an interview)
---   revenue      = SUM(sale_price). sale_price is ALREADY after discount.
---   gross profit = sale_price - cost_price (ignores salaries, service
---                  costs and financing costs).
---   data cut-off = latest date in the data (v_params.as_of_date).
---                  2026 is a PARTIAL year (Jan-Oct): compare like-for-like.
---   purchase occasion = one customer on one day. A company buying 3 cars
---                  on the same day is ONE occasion (see v_purchase_events).
--- ====================================================================
 
 
--- ====================================================================
--- SECTION 0: SETUP (run once)
--- ====================================================================
+--
 
--- 0.1 Parameters derived from the data: no hardcoded dates in the questions.
+
+-- 0.1 Parameters derived from the data: no hardcoded dates according to the questions
 CREATE OR REPLACE VIEW v_params AS
 SELECT GREATEST((SELECT MAX(sale_date) FROM sales),
                 (SELECT MAX(arrival_date) FROM vehicles))      AS as_of_date,
@@ -85,8 +50,8 @@ GROUP BY customer_id, sale_date;
 
 -- ====================================================================
 -- CATEGORY 1: Sales analysis with SELECT, Aggregation, filtering, grouping
--- "We (the Leadership team) have been tasked with generating the
---  necessary data points for the sales side."
+-- "Assuming We have been tasked with generating the
+--  necessary data points for the sales side.
 -- ====================================================================
 
 -- 1.1  Headline numbers for the whole period.
@@ -182,13 +147,10 @@ FROM scaled
 GROUP BY mon
 ORDER BY mon;
 
--- TRY NEXT (no solution): Is margin shrinking as discounts grow? What would next quarter's
--- revenue be if it repeats last year's seasonal index? Which segment drove the 2025 growth?
-
 
 -- ====================================================================
 -- CATEGORY 2: DEALERSHIP & REGIONAL PERFORMANCE
--- "Regional management wants to know which branches carry the company
+-- "We were assigned a task by the regional management they wants to know which branches carry the company
 --  and which are falling behind."
 -- ====================================================================
 
@@ -261,11 +223,6 @@ SELECT g.dealership_name, g.sale_year, g.revenue, g.prev_revenue,
 FROM g
 JOIN v_params p ON g.sale_year = p.last_full_year
 ORDER BY yoy_pct DESC;
-
--- TRY NEXT: Do dealerships in the same city compete with each other? Which province
--- over-indexes on pickups? Which dealership has the lowest EV share, and does it match
--- its customers' age?
-
 
 -- ====================================================================
 -- CATEGORY 3: CUSTOMER ANALYSIS
@@ -495,7 +452,6 @@ ORDER BY revenue DESC
 LIMIT 10;
 
 -- 4.2  Target hit rate WITH zero-sale months counted as misses (calendar spine via generate_series).
---      Compare the two hit-rate columns: ignoring empty months flatters everyone.
 WITH bounds AS (
   SELECT DATE_TRUNC('month', MIN(sale_date))::date AS first_month,
          DATE_TRUNC('month', MAX(sale_date))::date AS last_month
@@ -617,9 +573,6 @@ WITH per AS (
 )
 SELECT ROUND(CORR(units, disc_pct)::numeric, 2) AS correlation_units_vs_discount
 FROM per;
-
--- TRY NEXT: Which salespeople are improving fastest (last 6 months vs the 6 before)?
--- Which channel does each dealership rely on most? Do senior staff sell higher-priced cars?
 
 
 -- ====================================================================
@@ -751,10 +704,6 @@ SELECT brand_name,
 FROM v_sales_detail
 GROUP BY brand_name
 ORDER BY loss_rate_pct DESC;
-
--- TRY NEXT: Which dealership's old stock would sell if moved to a dealership where that model
--- sells fast? What discount would clear every car over 180 days and still break even?
-
 
 -- ====================================================================
 -- CATEGORY 6: PAYMENT & FINANCING
@@ -924,13 +873,10 @@ HAVING COUNT(*) >= 40
 ORDER BY repair_pct DESC
 LIMIT 10;
 
--- TRY NEXT: Warranty and recall cost the company money: estimate it per brand. Which dealership's
--- customers skip servicing the most? (Hint: link sale -> vehicle -> dealership.)
-
 
 -- ====================================================================
 -- CATEGORY 8: DATA QUALITY & REPORTING
--- "Before we trust any dashboard, check the data. Then package the
+-- "Before we make a dashboard we check the data. Then package the
 --  numbers so the BI team can reuse them."
 -- ====================================================================
 
@@ -999,7 +945,7 @@ FROM customers
 GROUP BY customer_type;
 
 -- 8.5  Reconciliation: do the numbers add up no matter how you cut them?
---      If the view silently dropped rows (a bad JOIN), view_total would be smaller than raw_total.
+--  
 SELECT *, (raw_total = view_total AND raw_total = by_brand AND raw_total = by_dealership) AS all_match
 FROM (
   SELECT (SELECT SUM(sale_price) FROM sales)                                                        AS raw_total,
@@ -1024,7 +970,6 @@ CREATE INDEX IF NOT EXISTS idx_service_sale      ON service_records (sale_id);
 CREATE INDEX IF NOT EXISTS idx_models_brand      ON car_models (brand_id);
 CREATE INDEX IF NOT EXISTS idx_employees_dealer  ON employees (dealership_id);
 
--- Look at the plan: "Index Scan" / "Bitmap Index Scan" = index used; "Seq Scan" = full table read.
 EXPLAIN ANALYZE
 SELECT brand_name, SUM(sale_price)
 FROM v_sales_detail
