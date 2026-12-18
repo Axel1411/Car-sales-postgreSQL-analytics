@@ -1,0 +1,32 @@
+"model_id","brand_id","model_name","segment","fuel_type","base_price"
+1,1,Avanza,MPV,Petrol,265000000
+2,1,Innova Zenix,MPV,Hybrid,450000000
+3,1,Fortuner,SUV,Diesel,620000000
+4,1,Yaris Cross,SUV,Hybrid,430000000
+5,1,Agya,Hatchback,Petrol,170000000
+6,1,Hilux,Pickup,Diesel,480000000
+7,2,Brio,Hatchback,Petrol,190000000
+8,2,HR-V,SUV,Petrol,400000000
+9,2,CR-V,SUV,Hybrid,700000000
+10,2,City Hatchback,Hatchback,Petrol,340000000
+11,3,Xpander,MPV,Petrol,280000000
+12,3,Pajero Sport,SUV,Diesel,560000000
+13,3,Triton,Pickup,Diesel,430000000
+14,4,Ertiga,MPV,Petrol,260000000
+15,4,Jimny,SUV,Petrol,470000000
+16,4,Ignis,Hatchback,Petrol,200000000
+17,5,Sigra,MPV,Petrol,150000000
+18,5,Terios,SUV,Petrol,290000000
+19,5,Ayla,Hatchback,Petrol,140000000
+20,6,Creta,SUV,Petrol,380000000
+21,6,Ioniq 5,EV,Electric,780000000
+22,6,Stargazer,MPV,Petrol,270000000
+23,7,Air EV,EV,Electric,200000000
+24,7,Almaz,SUV,Petrol,360000000
+25,8,Atto 3,EV,Electric,520000000
+26,8,Seal,EV,Electric,640000000
+27,8,Dolphin,EV,Electric,430000000
+28,9,CX-5,SUV,Petrol,620000000
+29,9,Mazda3,Sedan,Petrol,560000000
+30,10,Kicks e-Power,SUV,Hybrid,450000000
+31,10,Magnite,SUV,Petrol,250000000
