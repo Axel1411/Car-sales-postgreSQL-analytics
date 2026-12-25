@@ -165,7 +165,7 @@ Of the 2,200 registered customers, 1,622 bought and **578 never did**. These are
 ```
 Car-sales-postgreSQL-analytics/
 ├── README.md
-├── data/                           -- 9 CSV files
+├── Car sales datasets/  -- 9 CSV files
 └── sql/
     ├── 01_schema_and_load.sql      -- creates the tables (with keys) and loads the CSVs
     └── 02_analysis_queries.sql     -- all queries with business notes
